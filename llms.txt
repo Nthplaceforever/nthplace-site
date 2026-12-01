@@ -48,3 +48,9 @@ A virtual desktop shows your monitor in VR. Nthplace is built around agents: one
 ## Pages
 
 - [Home](https://nthplace.com/): what Nthplace is, why run coding agents in VR, how it works, changelog, requirements.
+
+## Guides
+
+- [How to use Claude Code on a Meta Quest 3](https://nthplace.com/guides/claude-code-on-quest-3/): You can run Claude Code on your Windows PC and work with it from a Meta Quest 3 over your home Wi-Fi. The headset shows each Claude Code agent as its own terminal around you, and you type on a Bluetooth keyboard. This guide uses Nthplace, a free and open-source app built for exactly this.
+- [How to run several AI coding agents at once without losing track](https://nthplace.com/guides/running-several-coding-agents/): One coding agent is easy to follow. With three or four running at once, the hard part stops being the code and becomes keeping track: which agent is waiting on you, which two are editing the same file, and what each one actually changed. These are the habits that help most, whatever tools you use.
+- [Coding in VR in 2026: the options, and what each is good for](https://nthplace.com/guides/coding-in-vr/): There are now four different things people mean by "coding in VR". They solve different problems, and picking the wrong one is the usual reason people try a headset for work once and put it back in the drawer.

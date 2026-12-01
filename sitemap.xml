@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nthplace.com/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://nthplace.com/guides/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://nthplace.com/guides/claude-code-on-quest-3/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://nthplace.com/guides/running-several-coding-agents/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://nthplace.com/guides/coding-in-vr/</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>
