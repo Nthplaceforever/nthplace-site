@@ -14,7 +14,7 @@ Last updated: 2026-12-01
 - Rooms: type a sentence in the headset and an agent builds the room around you in about a minute.
 - Price: free. Open source under the MIT licence.
 - Source and download: https://github.com/Nthplaceforever/nthplace
-- Status: early; the headset app is built from source for now.
+- Status: early; the PC program and the headset app are ready-made downloads.
 
 ## Questions and answers
 
