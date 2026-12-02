@@ -7,7 +7,7 @@ Last updated: 2026-12-01
 ## Facts
 
 - What it is: an app for Meta Quest 3, with a companion program for Windows, for running AI coding agents in VR.
-- Agents supported: Claude Code. Codex and Gemini CLI are planned and not built yet.
+- Agents supported: Claude Code, Gemini (through Google's Antigravity CLI) and Kiro. Only a Claude Code agent can lead a team for now. Codex is planned and not built yet.
 - What you need: a Meta Quest 3, a Windows PC on the same Wi-Fi, your own Claude subscription, and a Bluetooth keyboard.
 - Where agents run: on your own PC, under your own account. Nthplace has no servers that receive your code and sells no tokens.
 - Approvals: agents work in their own copies of your code. Merging, installing, deleting and pushing always wait for the user.
@@ -31,7 +31,7 @@ Yes. Nthplace is free and open source under the MIT licence. You pay only for yo
 Yes. The agents run on a Windows PC, not on the headset. The headset is the screen and the controls. Both need to be on the same Wi-Fi network.
 
 ### Which agents does it support?
-Claude Code today. Support for Codex and Gemini CLI is planned and not built yet.
+Claude Code, and beside it Gemini (through Google&rsquo;s Antigravity CLI) and Kiro. Each one asks before it writes a file or runs a command. For now Gemini and Kiro agents are started from the web page on the PC, and only a Claude Code agent can lead a team. Codex is planned and not built yet.
 
 ### Does my code leave my computer?
 Nthplace has no servers that receive your code. Your files stay on your PC. The agent itself sends what it reads to its model provider, exactly as Claude Code does when you run it in a terminal.
