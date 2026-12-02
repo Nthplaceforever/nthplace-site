@@ -57,4 +57,5 @@ A virtual desktop shows your monitor in VR. Nthplace is built around agents: one
 
 ## Demo
 
-- [Try it in the browser](https://nthplace.com/try/): the real Nthplace dashboard with three scripted demo agents, nothing installed. Nothing in it is real.
+- [Rooms in the browser](https://nthplace.com/try/): rooms from the Quest app, built by AI agents from one prompt, drawn in 3D from the same recipe files the headset reads.
+- [The dashboard demo](https://nthplace.com/try/dashboard/): the real Nthplace dashboard with three scripted demo agents, nothing installed. Nothing in it is real.
