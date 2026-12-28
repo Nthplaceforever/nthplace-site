@@ -18,7 +18,7 @@
   function count(event) {
     fetch('https://nthplace-counts.dancinggiraffe256.chatgpt.site/v1/count', {
       method:'POST', body:'web|' + event + '|' + source, mode:'no-cors', credentials:'omit',
-      keepalive:true, redirect:'error', referrerPolicy:'origin'
+      keepalive:true, referrerPolicy:'origin'
     }).catch(() => {});
   }
   count('visit');
