@@ -4,6 +4,7 @@
   if(!panel||!['https://nthplace.com','https://www.nthplace.com'].includes(location.origin))return;
   const home=['/','/index.html'].includes(location.pathname);
   const tool=['/ai-slop-detector/','/ai-slop-detector/index.html'].includes(location.pathname);
+  const answer=location.pathname.startsWith('/notes/');
   const key='nthplace.analytics.v1',day=()=>Math.floor(Date.now()/86400000);
   const signal=()=>navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1';
   const settings=[...document.querySelectorAll('[data-privacy]')];
@@ -28,21 +29,39 @@
   }
   const enabled=()=>!signal()&&choice()==='yes';
   const groups={
+    chatgpt:['chatgpt.com','chat.openai.com'],claude:['claude.ai'],gemini:['gemini.google.com'],
+    copilot:['copilot.microsoft.com'],grok:['grok.com'],
     github:['github.com'],google:['google.com'],bing:['bing.com'],perplexity:['perplexity.ai'],
     reddit:['reddit.com','redd.it'],x:['x.com','twitter.com','t.co'],
     youtube:['youtube.com','youtu.be'],meta:['instagram.com','facebook.com','meta.com']
   };
+  const refKey='nthplace.ref.v1';
+  let category;
   function source(){
-    if(!document.referrer)return 'direct';
+    if(category)return category;
+    category='direct';
     try{
-      const host=new URL(document.referrer).hostname;
-      if(['nthplace.com','www.nthplace.com'].includes(host))return 'internal';
-      return Object.keys(groups).find(k=>groups[k].some(d=>host===d||host.endsWith('.'+d)))||'other';
-    }catch{return 'other'}
+      const ref=document.referrer;
+      if(ref){
+        const host=new URL(ref).hostname;
+        if(['nthplace.com','www.nthplace.com'].includes(host)){
+          category='internal';
+          const prior=sessionStorage.getItem(refKey);
+          if(Object.hasOwn(groups,prior)||['direct','other'].includes(prior))category=prior;
+        }else{
+          category=Object.keys(groups).find(k=>groups[k].some(d=>host===d||host.endsWith('.'+d)))||'other';
+        }
+      }else{
+        const tag=new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
+        category=['chatgpt','claude','gemini','copilot','grok','perplexity'].find(k=>groups[k].includes(tag))||'direct';
+      }
+    }catch{}
+    try{sessionStorage.setItem(refKey,category)}catch{}
+    return category;
   }
   const sent=new Set();
   function count(event){
-    if(!enabled()||(!home&&!tool)||sent.has(event))return;
+    if(!enabled()||(!home&&!tool&&!answer)||sent.has(event))return;
     if(event!=='windows')sent.add(event);
     fetch('https://nthplace-counts.dancinggiraffe256.chatgpt.site/v2/count',{
       method:'POST',body:'web|'+event+'|'+source(),mode:'no-cors',credentials:'omit',
@@ -55,6 +74,7 @@
     count(event);
   };
   document.addEventListener('click',e=>{
+    if(answer&&e.target.closest('a[href="/ai-slop-detector/"]'))count('answer_tool');
     const link=e.target.closest('a[download]');
     if(link?.pathname==='/download/Nthplace-Circuit-Studio-0.1.0-x64.exe')count('windows');
   });
@@ -64,8 +84,11 @@
     allow.disabled=signal();
     status.textContent=signal()?'Off because your browser sends a privacy signal.':active?'Analytics are on. Choose Decline to stop future counts.':'Analytics are off.';
     for(const b of settings){b.hidden=false;b.textContent='Privacy settings · '+(active?'on':'off')}
-    panel.hidden=!force&&(!home&&!tool||signal()||!!choice());
-    if(active&&(home||tool))count(tool?'tool_view':'visit');
+    panel.hidden=!force&&(!home&&!tool&&!answer||signal()||!!choice());
+    if(!active){
+      category=undefined;
+      try{sessionStorage.removeItem(refKey)}catch{}
+    }else if(home||tool||answer)count(tool?'tool_view':answer?'answer_view':'visit');
   }
   for(const b of settings)b.onclick=()=>{
     opener=b;update(true);panel.scrollIntoView({block:'nearest'});decline.focus({preventScroll:true});

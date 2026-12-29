@@ -5,6 +5,9 @@ User-agent: PerplexityBot
 User-agent: Claude-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
 User-agent: Twitterbot
 Allow: /
 
