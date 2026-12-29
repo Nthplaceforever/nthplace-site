@@ -90,3 +90,4 @@ table{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.on{animation:none}
 }
+.free{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:#e5ebfa;color:#213e7e;padding:13px 19px;border-radius:11px;margin-top:22px;font-size:16px}.free a{margin-left:auto;font-weight:650}.free+.hero{padding-top:46px}@media(max-width:650px){.free span{display:none}.free{padding:12px;font-size:14px}.free+.hero{padding-top:30px}}

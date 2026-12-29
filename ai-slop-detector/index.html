@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nthplace-counts.dancinggiraffe256.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="origin">
+<title>AI Slop Detector · Free JavaScript review | Nthplace</title>
+<meta name="description" content="Check JavaScript for complex branches, deep nesting, long functions and repeated bodies. Get line numbers and a free review score in your browser.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Nthplace AI Slop Detector","url":"https://nthplace.com/ai-slop-detector/","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="canonical" href="https://nthplace.com/ai-slop-detector/">
+<meta property="og:title" content="AI Slop Detector · Nthplace"><meta property="og:description" content="Find the JavaScript functions worth a second look. No upload or sign-in.">
+<meta property="og:url" content="https://nthplace.com/ai-slop-detector/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="tool.css">
+<script defer src="/counts.js"></script><script defer src="tool.js"></script></head>
+<body><header><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V6L26 26V6" stroke="#294abb" stroke-width="5" fill="none"/><circle cx="26" cy="6" r="5" fill="#294abb"/><circle cx="5" cy="26" r="5" fill="#294abb"/></svg>Nthplace</a><nav><a href="#method">Scoring</a><a href="/#notes">Field notes</a></nav></header>
+<main>
+<div class="lead"><div class="tag">Free JavaScript review</div><h1>AI Slop Detector</h1>
+<p>Find functions worth a second look. Check code written by anyone. The score can’t tell who wrote it.</p></div>
+<div class="workspace">
+<section class="editor"><div class="top"><label for="source">JavaScript</label><button id="sample">Try sample</button><button id="fileBtn">Open file</button><input type="file" id="file" accept=".js,.mjs,.cjs,.txt" hidden></div>
+<textarea id="source" aria-describedby="local" autocomplete="off" spellcheck="false" autocapitalize="off" wrap="off" placeholder="Paste a function or a .js file here…"></textarea>
+<div class="tools"><span id="length">0 characters</span><button id="clear">Clear</button><button id="scan">Check code</button></div></section>
+<section id="report" aria-labelledby="reportTitle"><div class="top"><h2 id="reportTitle">Review score</h2><span id="version">v1.0</span></div>
+<div class="scoreline"><strong id="score">—</strong><span>/ 100</span><span id="type"></span></div><p id="status" role="status">Paste code or try the sample to see where points come off.</p>
+<div id="rules"></div>
+<div id="actions" hidden><button id="copy">Copy summary</button> <span id="copyState" role="status"></span></div></section>
+</div>
+<p class="fine" id="local">Your code stays in this tab. We parse it locally without running it. Plain JavaScript up to 150,000 characters. No JSX or TypeScript.</p>
+<section id="next" hidden><div><h2>What would one wrong branch change?</h2><p>Trace a pairing circuit and flip a gate in our <a id="demo" href="/#demo">browser demo</a>. Circuit Studio includes its own examples and can’t import your scan.</p></div>
+<div><a class="cta" id="download" download href="/download/Nthplace-Circuit-Studio-0.1.0-x64.exe">Get Circuit Studio</a><small>Windows x64 · 31 MB · <a href="/#install">Unsigned preview</a></small></div></section>
+<section id="method"><h2>How the score works</h2>
+<p>Start at 100. Higher means fewer flags under these rules. We use the worst function for each check so adding short, easy functions won’t bury a difficult one. Each rule can cost up to 25 points.</p>
+<details open><summary>Limits and deductions</summary>
+<p>For the first three rules, the penalty is 25 times the amount over the limit divided by the limit, rounded up and capped at 25. A depth of 5 costs 7 points. Our reference limits come from ESLint. Our implementation and weights are independent.</p>
+<ul>
+<li><a href="https://eslint.org/docs/latest/rules/complexity">Decision paths</a> · Limit 20. Start each function at one. Add one per branch, loop, catch, non-default case, conditional expression, short circuit, logical assignment, optional chain step or default parameter / binding.</li>
+<li><a href="https://eslint.org/docs/latest/rules/max-depth">Control nesting</a> · Limit 4. Count nested conditions, loops, switches and try blocks. An else-if stays at the same level.</li>
+<li><a href="https://eslint.org/docs/latest/rules/max-lines-per-function">Code lines</a> · Limit 50. Count lines occupied by tokens, including declarations and nested functions. Blank lines and comment-only lines are generally skipped.</li>
+<li>Repeated bodies · Compare function bodies with at least 30 tokens. Ignore formatting and comments, keep names and literals. Deduct 10 points per extra copy in the largest group, capped at 25. Similar-looking code may have different purposes.</li>
+</ul></details>
+<details><summary>What this misses</summary><p>Only functions are rated. Top-level statements, test coverage, correctness, security and authorship aren’t measured. Minified code can distort line counts. The score is a review aid, not a validated predictor of defects. A score of 100 does not guarantee good code.</p></details>
+<details><summary>Privacy and measurement</summary><p>We host the <a href="acorn-LICENSE.txt">Acorn parser</a> here. Analysis runs in a local worker. We count page loads, sample and real scans, errors, copies and next-step clicks by broad referral category. No source, scores, names or identifiers go into those counts. We honor Do Not Track and Global Privacy Control. Copy summary includes counts and a link, with no code or names.</p></details>
+</section></main><footer><b>Nthplace · Circuit Studio</b><a href="/notes/code-vs-wiring/">Our experiment with code review</a></footer></body></html>
