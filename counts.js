@@ -12,13 +12,19 @@
   const decline=document.getElementById('analytics-decline');
   const status=document.getElementById('analytics-info');
   const live=document.getElementById('analytics-live');
-  let memory='',opener;
+  const share=document.getElementById('analytics-review');
+  const exclude=document.getElementById('exclude-browser');
+  const notice=document.getElementById('exclude-info');
+  let memory='',opener,blocked=false;
+  function excluded(){
+    try{return blocked||localStorage.getItem(key)==='excluded'}catch{return blocked}
+  }
   function choice(){
     let value;
     try{value=localStorage.getItem(key)}catch{value=memory}
     if(!value)return '';
     const [action,expiry]=value.split('|');
-    return ['yes','no'].includes(action)&&Number(expiry)>day()&&Number(expiry)<=day()+180?action:'';
+    return ['yes','no','stats'].includes(action)&&Number(expiry)>day()&&Number(expiry)<=day()+180?action:'';
   }
   function save(value){
     memory=value+'|'+(day()+180);
@@ -27,7 +33,7 @@
       return false
     }
   }
-  const enabled=()=>!signal()&&choice()==='yes';
+  const enabled=()=>!excluded()&&!signal()&&['yes','stats'].includes(choice());
   const groups={
     chatgpt:['chatgpt.com','chat.openai.com'],claude:['claude.ai'],gemini:['gemini.google.com'],
     copilot:['copilot.microsoft.com'],grok:['grok.com'],
@@ -68,6 +74,20 @@
       keepalive:true,referrerPolicy:'origin'
     }).catch(()=>{});
   }
+  if(tool){
+    // One contribution per page. Never pass the report or snippet to this function.
+    let contributed=false;
+    window.shareReview=(score,flags)=>{
+      if(contributed||!enabled()||choice()!=='stats'||!Number.isInteger(score)||score<0||score>100)return;
+      if(typeof flags!=='string'||flags.length!==4||!/^[01]{4}$/.test(flags))return;
+      const band=score<50?'0_49':score<70?'50_69':score<85?'70_84':score<95?'85_94':'95_100';
+      contributed=true;
+      fetch('https://nthplace-counts.dancinggiraffe256.chatgpt.site/v2/review',{
+        method:'POST',body:'web|range_'+band+'|'+flags,mode:'no-cors',credentials:'omit',
+        keepalive:true,referrerPolicy:'origin'
+      }).catch(()=>{});
+    };
+  }
   if(tool)window.countTool=event=>{
     if(!['tool_sample','tool_scan','tool_copy','tool_demo','tool_download','tool_error'].includes(event))return;
     if(['tool_copy','tool_demo','tool_download'].includes(event)&&!sent.has('tool_scan'))return;
@@ -79,12 +99,17 @@
     if(link?.pathname==='/download/Nthplace-Circuit-Studio-0.1.0-x64.exe')count('windows');
   });
   function update(force=false){
-    if(signal()&&choice()==='yes')save('no');
+    if(signal()&&['yes','stats'].includes(choice()))save('no');
     const active=enabled();
-    allow.disabled=signal();
-    status.textContent=signal()?'Off because your browser sends a privacy signal.':active?'Analytics are on. Choose Decline to stop future counts.':'Analytics are off.';
+    allow.disabled=signal()||excluded();
+    if(share){share.checked=active&&choice()==='stats';share.disabled=allow.disabled}
+    if(exclude){
+      exclude.textContent=excluded()?'Remove browser exclusion':'Exclude this browser';
+      notice.textContent=blocked?'This tab is excluded. Storage is unavailable.':excluded()?'This browser is excluded from website analytics.':'Browser exclusion is off.';
+    }
+    status.textContent=excluded()?'This browser is excluded. Change this on the Privacy Policy page.':signal()?'Off because your browser sends a privacy signal.':active?'Analytics are on. Choose Decline to stop future counts.':'Analytics are off.';
     for(const b of settings){b.hidden=false;b.textContent='Privacy settings · '+(active?'on':'off')}
-    panel.hidden=!force&&(!home&&!tool&&!answer||signal()||!!choice());
+    panel.hidden=!force&&(!home&&!tool&&!answer||excluded()||signal()||!!choice());
     if(!active){
       category=undefined;
       try{sessionStorage.removeItem(refKey)}catch{}
@@ -94,13 +119,30 @@
     opener=b;update(true);panel.scrollIntoView({block:'nearest'});decline.focus({preventScroll:true});
   };
   function select(value){
-    if(value==='yes'&&signal()){update(true);return}
+    if(excluded()){panel.hidden=true;return}
+    if(value!=='no'&&signal()){update(true);return}
     const stored=save(value);
     update();panel.hidden=true;
     live.textContent=(enabled()?'Analytics on.':'Analytics off.')+(stored?' Change this in Privacy settings.':' Your browser could not save this choice.');
     if(opener){opener.focus();opener=null}
   }
-  allow.onclick=()=>select('yes');decline.onclick=()=>select('no');
+  allow.onclick=()=>select(share?.checked?'stats':'yes');decline.onclick=()=>select('no');
+  if(exclude){
+    function optOut(){
+      memory='';
+      try{localStorage.setItem(key,'excluded')}catch{blocked=true}
+      sent.clear();update();
+    }
+    exclude.onclick=()=>{
+      if(!excluded()){optOut();return}
+      blocked=false;save('no');update();
+    };
+    if(location.hash==='#exclude-this-browser'){
+      optOut();
+      notice.scrollIntoView({block:'center'});
+      history.replaceState(null,'',location.pathname+'#browser-exclusion');
+    }
+  }
   window.addEventListener('storage',e=>{if(e.key===key||e.key===null){sent.clear();update()}});
   window.addEventListener('pageshow',e=>{if(e.persisted)update()});
   update();

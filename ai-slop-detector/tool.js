@@ -41,9 +41,14 @@ function scan(){
  reset();if(!code.value.trim()){code.focus();$('status').textContent='Paste a function or try the sample first.';return}
  isDemo=code.value.replace(/\s/g,'')===sample.replace(/\s/g,'');
  const run=version;
+ const sharing=document.getElementById('analytics-review')?.checked;
  function done(r){
   if(run!==version)return;
   stop();display(r);count(r.error?'tool_error':isDemo?'tool_sample':'tool_scan');
+  if(sharing&&!r.error&&!isDemo){
+   const flags=['complexity','depth','lines','duplicates'].map(key=>r.rules.some(rule=>rule.key===key&&rule.loss>0)?'1':'0').join('');
+   window.shareReview?.(r.score,flags);
+  }
   if(matchMedia('(max-width:875px)').matches)$('report').scrollIntoView({block:'start'});
  }
  $('scan').disabled=true;$('status').textContent='Checking locally…';
