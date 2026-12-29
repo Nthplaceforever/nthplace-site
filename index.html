@@ -1,24 +1,31 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Nthplace</title>
-<style>
-  html, body { height: 100%; margin: 0; }
-  body { display: flex; align-items: center; justify-content: center; background: #f6f5f1; color: #111; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { padding: 24px; max-width: 30em; }
-  h1 { font-size: 28px; font-weight: 600; margin: 0 0 8px; }
-  p { margin: 0; color: #444; }
-</style>
-<script defer src="/counts.js"></script>
-</head>
-<body>
-<main>
-  <h1>Nthplace</h1>
-  <p>Under construction. Back soon.</p>
-  <p style="font-size:13px;margin-top:20px">We count visits by referral category without analytics cookies. No individual browsing history is saved.</p>
-</main>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuit Studio for Windows · Nthplace</title><meta name="description" content="Trace logic gates, test changes and review optional Claude repairs in Nthplace Circuit Studio. Try the interactive demo or download the Windows preview."><link rel="canonical" href="https://nthplace.com/">
+<meta property="og:type" content="website"><meta property="og:title" content="Circuit Studio for Windows"><meta property="og:description" content="Trace logic gates, test changes and review optional Claude repairs in Nthplace Circuit Studio. Try the interactive demo or download the Windows preview."><meta property="og:url" content="https://nthplace.com/"><meta property="og:image" content="https://nthplace.com/circuit.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/studio.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Circuit Studio for Windows", "description": "Trace logic gates, test changes and review optional Claude repairs in Nthplace Circuit Studio. Try the interactive demo or download the Windows preview.", "url": "https://nthplace.com/"}</script><script defer src="/counts.js"></script></head><body><header><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V6L26 26V6" stroke="#294abb" stroke-width="5" fill="none"/><circle cx="26" cy="6" r="5" fill="#294abb"/><circle cx="5" cy="26" r="5" fill="#294abb"/></svg>Nthplace</a><nav><a href="/#notes">Field notes</a><a href="/#install">Download</a></nav></header><main><section class="hero"><div><div class="tag">Circuit Studio &nbsp; / &nbsp; Windows preview</div><h1>Follow the wire.<br>Find the bug.</h1><p class="intro">Build a small circuit, break a gate and see what changed. Fix it yourself or watch Claude propose a repair that has to pass the tests.</p>
+<a class="cta" href="/download/Nthplace-Circuit-Studio-0.1.0-x64.exe" download>Download for Windows <span aria-hidden="true">↓</span></a>
+<small>Free preview · x64 · 31.0 MB · <a href="#install">Unsigned installer</a></small></div><div class="demo"><div class="bar">Try a circuit <b id="flag">1 wrong output</b></div>
+<svg viewBox="0 0 500 222" role="img" aria-label="PC open is off and timer expired is on. The Wait gate combines those signals.">
+<path class="wire" d="M144 48H184V96H217"/><path class="wire on" d="M144 174H184V126H217"/><path id="out" class="wire on" d="M327 111H378"/>
+<g transform="translate(4 12)"><rect width="140" height="72" rx="12"/><text x="15" y="30">PC open</text><text class="sub" x="15" y="54">0 · OFF</text></g>
+<g class="active" transform="translate(4 138)"><rect width="140" height="72" rx="12"/><text x="15" y="30">Expired</text><text class="sub" x="15" y="54">1 · ON</text></g>
+<g id="gate" class="error" transform="translate(217 75)"><rect width="110" height="72" rx="12"/><text x="14" y="30">Wait</text><text id="op" x="14" y="54" class="sub">OR</text></g>
+<g id="lamp" class="error" transform="translate(378 75)"><rect width="118" height="72" rx="12"/><text x="14" y="30">Message</text><text class="sub" id="lit" x="14" y="54">1 · ON</text></g>
+</svg><div class="tools"><p id="answer" aria-live="polite">Pairing is closed, but the waiting message is still on. What if both signals had to be on?</p><button type="button" id="swap">Try AND</button></div></div>
+<script>
+const by=id=>document.getElementById(id);let fixed=false;
+by('swap').onclick=()=>{fixed=!fixed;
+by('flag').textContent=fixed?'Output correct':'1 wrong output';
+by('flag').className=fixed?'ok':'';
+by('op').textContent=fixed?'AND':'OR';
+by('lit').textContent=fixed?'0 · OFF':'1 · ON';
+by('gate').setAttribute('class',fixed?'active':'error');
+by('lamp').setAttribute('class',fixed?'':'error');
+by('out').setAttribute('class',fixed?'wire':'wire on');
+by('answer').textContent=fixed?'The message is off. AND requires an open PC and an expired timer. Only one input is on.':'Pairing is closed, but the waiting message is still on. What if both signals had to be on?';
+by('swap').textContent=fixed?'Reset to OR':'Try AND'};
+</script></section>
+<section class="section" id="notes"><div class="tag">Field notes</div><h2>Inside the experiment</h2><div class="cards"><a href="/notes/one-wrong-gate/"><span class="number">01 / Walkthrough ↗</span><h3>Why did the waiting light turn on?</h3><p>A pairing panel says “Wait” even when the PC is closed. You can find the bug with two switches and a single test.</p></a><a href="/notes/code-vs-wiring/"><span class="number">02 / Experiment ↗</span><h3>Can a wiring diagram reduce AI rework?</h3><p>We gave Claude three bugs twice. JavaScript and a text wiring diagram tied on every repair.</p></a><a href="/notes/two-copies/"><span class="number">03 / Workshop ↗</span><h3>Keep a working circuit beside your experiment</h3><p>Use two independent copies to see how a tiny logic change alters the outcome.</p></a></div></section>
+<section class="section install" id="install"><div><div class="tag">Circuit Studio 0.1.0</div><h2>Try it on your PC</h2><a class="cta" href="/download/Nthplace-Circuit-Studio-0.1.0-x64.exe" download>Download installer ↓</a><small><a href="/download/sha256.txt">SHA-256 checksum</a> · Windows x64</small></div>
+<div class="copy"><p><strong>Start offline.</strong> Use Windows 10 or 11 with <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/">Microsoft Edge WebView2 Runtime</a>. Open Circuit Studio from Start. You can edit four gates, compare two simulated headsets and save three circuits. No headset or AI account is needed for those steps.</p>
+<p><strong>Optional live repair.</strong> Install and sign in to <a href="https://code.claude.com/docs/en/setup">Claude Code for Windows</a> in its default location. Repair requests send circuit wiring and signals, or a failed source calculation and test examples, to Claude. Your account’s usage limits and charges apply.</p>
+<p><strong>Installation.</strong> This preview is unsigned. Windows may show an unknown publisher warning. The installer includes Node.js and installs for your user. You can remove it from Installed apps.</p>
+<p><strong>Local data.</strong> Circuit copies, generated code and repair logs remain under <code>%LOCALAPPDATA%\NthplaceCircuitPreview</code> after uninstall. Delete that folder if you want to remove them.</p></div></section></main><footer><b>Nthplace · Circuit Studio</b><span>We count homepage visits and download clicks by referral category without analytics cookies.</span><a href="/#install">Setup &amp; privacy</a></footer></body></html>

@@ -24,8 +24,6 @@
   count('visit');
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href]');
-    const base = 'https://github.com/Nthplaceforever/nthplace/releases/latest/download/';
-    if (link?.href === base + 'Nthplace-windows.zip') count('windows');
-    if (link?.href === base + 'Nthplace-quest3.apk') count('quest');
+    if (link?.pathname === '/download/Nthplace-Circuit-Studio-0.1.0-x64.exe') count('windows');
   });
 })();

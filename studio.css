@@ -1,0 +1,92 @@
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;background:#f7f7f2;color:#192535;font:17px/1.55 system-ui,"Segoe UI",sans-serif}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:#3853b7}
+header,footer,main{width:min(1180px,90%);margin:auto}
+header,nav,footer,.bar,.tools,.brand,.meta{display:flex;align-items:center;gap:24px}
+header,footer,.bar,.tools,.meta{justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid #d7dcd9}
+nav a,.brand{text-decoration:none;font-weight:600;font-size:15px}
+.brand{letter-spacing:-1px;font-size:23px;gap:10px}
+.brand svg{width:31px;height:31px}
+.hero{display:grid;grid-template-columns:0.93fr 1.07fr;align-items:center;gap:5%;padding:78px 0 84px}
+.tag,.meta,.bar,.number{font:600 12px/1.5 Consolas,monospace;letter-spacing:1.3px;text-transform:uppercase;color:#435f78}
+.tag,.number{color:#3753ad}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.06;letter-spacing:-.045em}
+h1{font-size:clamp(46px,5.2vw,75px);margin:20px 0}
+h2{font-size:clamp(31px,3vw,44px)}
+h3{font-size:25px;line-height:1.16}
+.intro{font-size:19px;color:#46566a;max-width:50ch}
+.cta,button{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;gap:16px;background:#294abb;color:white;border:0;padding:14px 21px;border-radius:9px;font:600 16px system-ui;cursor:pointer}
+.cta{margin:27px 0 10px}
+.cta:hover,button:hover{background:#1d378e;color:white}
+.small,small{display:block;font-size:14px;color:#526174}
+.demo{background:radial-gradient(#2b3f56 1px,transparent 1px) 0 0/18px 18px,#0d1a2b;color:white;border-radius:20px;padding:24px;box-shadow:0 22px 48px -24px #1b305780;min-width:0}
+.bar{color:#b9cee8}
+.bar b{color:#ffb485}
+.demo svg{width:100%;display:block;margin:18px 0}
+.demo svg text{font:600 17px system-ui;fill:#f5f7fa}
+.demo .sub{font:14px Consolas;fill:#b5c8e0}
+.wire{fill:none;stroke:#7091bc;stroke-width:3}
+.on{stroke:#6ce0cd;stroke-dasharray:8 5;animation:flow 2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-52}
+}
+.demo rect{fill:#182d45;stroke:#6585a9;stroke-width:1.6}
+.demo .active rect{stroke:#6ce0cd}
+.demo .error rect{stroke:#ffad80;fill:#442e2b}
+.demo .error text{fill:#ffd2b5}
+.demo .ok{color:#79e5cc}
+.tools{border-top:1px solid #34445a;padding-top:18px;gap:16px}
+.tools p{font-size:15px;line-height:1.45;color:#dce9fa}
+.tools button{flex:none;background:#c2f6e9;color:#092a34;padding:11px 16px}
+.tools button:hover{background:white}
+.section{border-top:1px solid #d6dcd9;padding:48px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:36px}
+.cards a{text-decoration:none;border-top:2px solid #23344d;padding-top:16px}
+.cards a:hover{border-color:#294abb}
+.cards h3{margin:18px 0 13px}
+.cards p,.copy{color:#45566a;font-size:16px}
+.section .tag{margin-bottom:12px}
+.install{display:grid;grid-template-columns:.85fr 1.15fr;gap:6%}
+.install p+p,article p+p{margin-top:15px}
+footer{border-top:1px solid #d6dcd9;padding:28px 0 48px;font-size:13px;color:#546275}
+article{max-width:740px;margin:65px auto}
+article h1{font-size:clamp(38px,5vw,60px)}
+article h2{font-size:29px;margin:36px 0 12px}
+article p,article li{font-size:18px;line-height:1.7}
+article img{width:100%;border-radius:13px;margin-top:28px}
+article .intro{margin-bottom:24px;font-size:21px}
+code{font: .92em Consolas,monospace;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid #d3d8d7;padding:12px 5px}
+article aside{border-left:3px solid #294abb;padding:8px 20px;margin:25px 0}
+a:focus-visible,button:focus-visible{outline:3px solid #dd7d19;outline-offset:4px}
+
+@media(max-width:920px){.hero,.install,.cards{grid-template-columns:1fr;gap:32px}
+.hero{padding:42px 0}
+.hero h1{font-size:clamp(42px,9vw,66px)}
+.cards{margin-top:28px}
+.section{padding:36px 0}
+.demo{max-width:640px}
+footer{align-items:flex-start;flex-direction:column}
+article{margin:40px auto}
+}
+@media(max-width:540px){nav{gap:14px}
+nav a{font-size:14px}
+.brand{font-size:20px;gap:6px}
+.brand svg{width:25px}
+header{padding:16px 0}
+.demo{padding:15px}
+.tools{align-items:flex-start;flex-direction:column;gap:10px}
+.bar{font-size:11px;gap:8px}
+.intro{font-size:17px}
+.demo svg text{font-size:20px}
+.demo .sub{font-size:17px}
+.cta{font-size:15px}
+.meta{font-size:11px}
+table{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.on{animation:none}
+}
