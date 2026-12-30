@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nthplace-counts.dancinggiraffe256.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://nthplace-counts.dancinggiraffe256.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="origin">
 <title>AI Slop Detector · JavaScript maintainability review | Nthplace</title>
 <meta name="description" content="Review JavaScript maintainability, not AI authorship. Get line numbers and a free review score in your browser.">
@@ -9,9 +9,9 @@
 <meta property="og:title" content="AI Slop Detector · Nthplace"><meta property="og:description" content="Local JavaScript maintainability checks. Cannot identify AI authorship.">
 <meta property="og:url" content="https://nthplace.com/ai-slop-detector/"><meta property="og:type" content="website">
 <link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="tool.css">
-<script defer src="tool.js?v=4"></script><link rel="stylesheet" href="/legal.css"><script defer src="/counts.js?v=4"></script></head>
+<script defer src="tool.js?v=4"></script><link rel="stylesheet" href="/legal.css"><script defer src="/counts.js?v=5"></script></head>
 <body><header><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V6L26 26V6" stroke="#294abb" stroke-width="5" fill="none"/><circle cx="26" cy="6" r="5" fill="#294abb"/><circle cx="5" cy="26" r="5" fill="#294abb"/></svg>Nthplace</a><nav><a href="#method">Scoring</a><a href="/#notes">Field notes</a></nav></header><section id="analytics-choice" aria-labelledby="analytics-title" hidden><div><h2 id="analytics-title">Allow optional analytics?</h2>
-<p>Help us measure visits, code checks, errors, copies and clicks. With permission, we send event types and a broad referral category to our counting service on OpenAI Sites and Cloudflare. Your code and exact score stay local. All features work either way.</p>
+<p>Help us measure visits, code checks, review trials, clicks and completed transfers. With permission, we send event types and a broad referral category to our counting service on OpenAI Sites and Cloudflare. Your code and exact score stay local. All features work either way.</p>
 <p><label><input id="analytics-review" type="checkbox" autocomplete="off"> Also share my detector score range and issue categories for research. Optional, for future checks only.</label></p>
 <p><span id="analytics-info"></span> This browser remembers your choice for up to 180 days. <a href="/privacy/#counts">Learn more</a></p></div>
 <div class="answers"><button type="button" id="analytics-decline">Decline</button><button type="button" id="analytics-allow">Accept</button></div></section><div id="analytics-live" role="status"></div>
@@ -30,7 +30,7 @@
 <p class="fine" id="local">Your code stays in this tab. We parse it locally without running it. Plain JavaScript up to 150,000 characters. No JSX or TypeScript.</p>
 <section id="next" hidden><div><h2>What would one wrong branch change?</h2><p>Trace a pairing circuit and flip a gate in our <a id="demo" href="/#demo">browser demo</a>. Circuit Studio includes its own examples and can’t import your scan.</p></div>
 <div><a class="cta" id="download" download href="/download/Nthplace-Circuit-Studio-0.1.0-x64.exe">Get Circuit Studio</a><small>Windows x64 · 31 MB · <a href="/#install">Unsigned preview</a> · <a href="/license/">License</a></small></div></section>
-<section id="method"><h2>How the score works</h2><p><a href="/notes/perfect-score/">See why a 100 scored 46/48 on behavior tests</a> · <a href="/notes/review-ai-javascript/">Review checklist</a></p>
+<section id="method"><h2>How the score works</h2><p><a href="/review-test/">Try the timed JavaScript vs. circuit review test →</a></p><p><a href="/notes/perfect-score/">See why a 100 scored 46/48 on behavior tests</a> · <a href="/notes/review-ai-javascript/">Review checklist</a></p>
 <p>Start at 100. Higher means fewer flags under these rules. We use the worst function for each check so adding short, easy functions won’t bury a difficult one. Each rule can cost up to 25 points.</p>
 <details open><summary>Limits and deductions</summary>
 <p>For the first three rules, the penalty is 25 times the amount over the limit divided by the limit, rounded up and capped at 25. A depth of 5 costs 7 points. Our reference limits come from ESLint. Our implementation and weights are independent.</p>

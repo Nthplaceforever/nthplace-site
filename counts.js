@@ -4,6 +4,7 @@
   if(!panel||!['https://nthplace.com','https://www.nthplace.com'].includes(location.origin))return;
   const home=['/','/index.html'].includes(location.pathname);
   const tool=['/ai-slop-detector/','/ai-slop-detector/index.html'].includes(location.pathname);
+  const study=location.pathname==='/review-test/';
   const answer=location.pathname.startsWith('/notes/');
   const key='nthplace.analytics.v1',day=()=>Math.floor(Date.now()/86400000);
   const signal=()=>navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1';
@@ -48,7 +49,9 @@
     category='direct';
     try{
       const ref=document.referrer;
-      if(ref){
+      const utm=new URLSearchParams(location.search);
+      if(utm.get('utm_source')==='x'&&utm.get('utm_campaign')==='circuit01')category='x';
+      else if(ref){
         const host=new URL(ref).hostname;
         if(['nthplace.com','www.nthplace.com'].includes(host)){
           category='internal';
@@ -66,8 +69,26 @@
     return category;
   }
   const sent=new Set();
+  const marks=['first_scan','first_transfer','study1'];
+  function fresh(k){
+    try{return localStorage.getItem('nthplace.circuit01.'+k)!=='1'}catch{return false}
+  }
+  function mark(k){
+    try{localStorage.setItem('nthplace.circuit01.'+k,'1');return true}catch{return false}
+  }
+  function first(k){if(enabled()&&fresh(k)&&mark(k))count(k)}
+  if(study){
+    window.studyEvent=event=>{if(['study_start','study_finish'].includes(event))count(event)};
+    window.submitStudy=values=>{
+      if(!enabled()||!fresh('study1')||values.length!==7||!values.every(Number.isInteger)||!mark('study1'))return false;
+      fetch('https://nthplace-counts.dancinggiraffe256.chatgpt.site/v2/study',{
+        method:'POST',body:'web|study1|'+values.join(','),mode:'no-cors',credentials:'omit',keepalive:true,referrerPolicy:'origin'
+      }).catch(()=>{});
+      return true;
+    };
+  }
   function count(event){
-    if(!enabled()||(!home&&!tool&&!answer)||sent.has(event))return;
+    if(!enabled()||(!home&&!tool&&!answer&&!study)||sent.has(event))return;
     if(event!=='windows')sent.add(event);
     fetch('https://nthplace-counts.dancinggiraffe256.chatgpt.site/v2/count',{
       method:'POST',body:'web|'+event+'|'+source(),mode:'no-cors',credentials:'omit',
@@ -92,11 +113,36 @@
     if(!['tool_sample','tool_scan','tool_copy','tool_demo','tool_download','tool_error'].includes(event))return;
     if(['tool_copy','tool_demo','tool_download'].includes(event)&&!sent.has('tool_scan'))return;
     count(event);
+    if(event==='tool_scan')first('first_scan');
   };
-  document.addEventListener('click',e=>{
+  let pending=false;
+  document.addEventListener('click',async e=>{
     if(answer&&e.target.closest('a[href="/ai-slop-detector/"]'))count('answer_tool');
     const link=e.target.closest('a[download]');
-    if(link?.pathname==='/download/Nthplace-Circuit-Studio-0.1.0-x64.exe')count('windows');
+    if(link?.pathname!=='/download/Nthplace-Circuit-Studio-0.1.0-x64.exe'||!enabled()||e.defaultPrevented||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+    e.preventDefault();
+    if(pending)return;
+    pending=true;
+    const fromScan=tool&&sent.has('tool_scan');
+    count('windows');
+    const original=Array.from(link.childNodes);
+    link.textContent='Preparing installer…';
+    try{
+      const response=await fetch(link.href,{credentials:'omit',signal:AbortSignal.timeout(120000)});
+      if(response.status!==200)throw Error();
+      const data=await response.arrayBuffer();
+      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');
+      if(hash!=='8256e78c2cd22bc82b1519aa72878427a5fa5685ed5a13d75871c2dcd86d38ab'){window.alert('Installer verification failed. Please reload and try again.');return}
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
+      a.download=link.pathname.split('/').pop();
+      a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      count('transfer');first('first_transfer');
+      if(fromScan)count('scan_transfer');
+    }catch{
+      // Native link fallback stays unmeasured.
+      const a=document.createElement('a');a.href=link.href;a.download='';a.click();
+    }finally{pending=false;link.replaceChildren(...original)}
   });
   function update(force=false){
     if(signal()&&['yes','stats'].includes(choice()))save('no');
@@ -109,11 +155,12 @@
     }
     status.textContent=excluded()?'This browser is excluded. Change this on the Privacy Policy page.':signal()?'Off because your browser sends a privacy signal.':active?'Analytics are on. Choose Decline to stop future counts.':'Analytics are off.';
     for(const b of settings){b.hidden=false;b.textContent='Privacy settings · '+(active?'on':'off')}
-    panel.hidden=!force&&(!home&&!tool&&!answer||excluded()||signal()||!!choice());
+    panel.hidden=!force&&(!home&&!tool&&!answer&&!study||excluded()||signal()||!!choice());
     if(!active){
+      if(signal()||excluded()||!choice())for(const k of marks)try{localStorage.removeItem('nthplace.circuit01.'+k)}catch{}
       category=undefined;
       try{sessionStorage.removeItem(refKey)}catch{}
-    }else if(home||tool||answer)count(tool?'tool_view':answer?'answer_view':'visit');
+    }else if(home||tool||answer||study)count(study?'study_view':tool?'tool_view':answer?'answer_view':'visit');
   }
   for(const b of settings)b.onclick=()=>{
     opener=b;update(true);panel.scrollIntoView({block:'nearest'});decline.focus({preventScroll:true});
@@ -121,6 +168,7 @@
   function select(value){
     if(excluded()){panel.hidden=true;return}
     if(value!=='no'&&signal()){update(true);return}
+    if(value==='no')for(const k of marks)try{localStorage.removeItem('nthplace.circuit01.'+k)}catch{}
     const stored=save(value);
     update();panel.hidden=true;
     live.textContent=(enabled()?'Analytics on.':'Analytics off.')+(stored?' Change this in Privacy settings.':' Your browser could not save this choice.');

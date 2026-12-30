@@ -1,0 +1,13 @@
+#lab{max-width:730px;padding:clamp(28px,6vw,74px) 0;min-height:65vh}
+#lab h1,#lab h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;margin:20px 0}
+#lab h2{font-size:clamp(26px,3vw,38px);line-height:1.18;outline:none}
+#lab p,#lab details{margin:18px 0}
+.kicker{color:#294abb;font:bold 14px Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+#lab .fine,#consent{color:#49596a;font-size:15px}
+#proposal{font:600 clamp(16px,2.4vw,23px)/1.6 Consolas,monospace;display:grid;place-items:center;min-height:clamp(204px,42vw,306px);color:#152140;background:radial-gradient(#d6d8d8 .8px,transparent 1px) 0 0/14px 14px,#fdfcf9;border:1px solid #aaa;padding:12px;overflow-wrap:anywhere}
+#proposal svg{max-width:520px;width:100%;font:600 15px Arial}
+.buttons{display:flex;gap:12px;margin:20px 0}
+.buttons button{flex:1}
+#lab button:disabled{opacity:.65}
+#lab summary{cursor:pointer}#lab li{padding-bottom:14px}
+#lab [data-privacy]{margin:12px 0}#lab table{table-layout:fixed;overflow-wrap:anywhere}
