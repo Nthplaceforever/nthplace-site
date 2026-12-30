@@ -1,35 +1,337 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Circuit Studio for Windows · Nthplace</title><meta name="description" content="Trace logic gates, test changes and review optional Claude repairs in Nthplace Circuit Studio. Try the interactive demo or download the Windows preview."><link rel="canonical" href="https://nthplace.com/">
-<meta property="og:type" content="website"><meta property="og:title" content="Circuit Studio for Windows"><meta property="og:description" content="Trace logic gates, test changes and review optional Claude repairs in Nthplace Circuit Studio. Try the interactive demo or download the Windows preview."><meta property="og:url" content="https://nthplace.com/"><meta property="og:image" content="https://nthplace.com/circuit.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/studio.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Circuit Studio for Windows", "description": "Trace logic gates, test changes and review optional Claude repairs in Nthplace Circuit Studio. Try the interactive demo or download the Windows preview.", "url": "https://nthplace.com/", "publisher": {"@type": "Organization", "name": "Nthplace", "url": "https://nthplace.com/"}, "isPartOf": {"@type": "WebSite", "name": "Nthplace", "url": "https://nthplace.com/"}}</script><link rel="stylesheet" href="/legal.css"><script defer src="/counts.js?v=5"></script></head><body><header><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V6L26 26V6" stroke="#294abb" stroke-width="5" fill="none"/><circle cx="26" cy="6" r="5" fill="#294abb"/><circle cx="5" cy="26" r="5" fill="#294abb"/></svg>Nthplace</a><nav><a href="/#notes">Field notes</a><a href="/#install">Download</a></nav></header><section id="analytics-choice" aria-labelledby="analytics-title" hidden><div><h2 id="analytics-title">Allow optional analytics?</h2>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nthplace — Software &amp; development studio</title>
+<meta name="description" content="Explore Circuit Studio, Rook Arena and Nthplace XR. Commission custom software for simulation, interactive systems visualization and Quest prototypes.">
+<link rel="canonical" href="/">
+<meta property="og:title" content="Nthplace — Software &amp; development studio">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nthplace.com/">
+<meta property="og:description" content="Explore Circuit Studio, Rook Arena and Nthplace XR. Commission custom software for simulation, interactive systems visualization and Quest prototypes.">
+<meta property="og:image" content="https://nthplace.com/studio/social.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/studio/site.css">
+<script defer src="/counts.js?v=5">
+</script>
+<script defer src="/studio/site.js">
+</script>
+</head>
+<body id="top">
+<header class="wrap">
+<div class="row">
+<a class="logo" href="#top">
+<svg viewBox="0 0 32 32" aria-hidden="true">
+<path d="M5 26V6L26 26V6" stroke="#2448ed" stroke-width="5" fill="none"/>
+<circle cx="26" cy="6" r="5" fill="#2448ed"/>
+<circle cx="5" cy="26" r="5" fill="#2448ed"/>
+</svg> Nthplace</a>
+<nav id="nav">
+<a href="#software">Software</a>
+<a href="#development">Development</a>
+<a href="#notes">Field notes</a>
+</nav>
+<button class="btn black" data-open="project">Start a project <span class="arr">↗</span>
+</button>
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</div>
+</header>
+<main>
+<section class="wrap hero">
+<div class="intro">
+<div class="eyebrow">Independent software studio</div>
+<h1>Software for<br>complex systems<span>.</span>
+</h1>
+<p>We build tools for robotics, simulation and spatial computing. Explore our software or hire us to build a custom application.</p>
+<div class="actions">
+<a class="btn" href="#software">Explore software <span class="arr">↓</span>
+</a>
+<a class="btn out" href="#development">Custom development <span class="arr">↘</span>
+</a>
+</div>
+</div>
+<div class="plot">
+<canvas id="orbit" aria-label="Draggable blue point cloud in a looping trefoil shape">
+</canvas>
+<div class="controls">
+<span id="caption">Fig. 01 &nbsp; / &nbsp; Orbit</span>
+<i>
+</i>
+<button id="pause" aria-label="Pause rotation">Ⅱ</button>
+<button id="next" aria-label="Change geometry">→</button>
+</div>
+</div>
+</section>
+<section class="wrap section" id="software">
+<div class="sectionhead">
+<h2>Software</h2>
+<a class="textlink" href="https://github.com/Nthplaceforever/nthplace" target="_blank" rel="noopener">View GitHub <span class="arr">↗</span>
+</a>
+</div>
+<div class="catalog">
+<article>
+<button class="art" data-open="circuit" aria-label="Try Circuit Studio">
+<svg viewBox="0 0 600 360" aria-hidden="true">
+<rect width="600" height="360" fill="#d9e0ff"/>
+<defs>
+<pattern id="dots" patternUnits="userSpaceOnUse" width="20" height="20">
+<circle cx="10" cy="10" r="1.4" fill="#8ba2ee"/>
+</pattern>
+</defs>
+<rect width="600" height="360" fill="url(#dots)"/>
+<g transform="translate(0 7) rotate(-12 300 180)" stroke="#2345de" stroke-width="4" fill="none">
+<path d="M-40 95H99M-40 267H99M164 95H203Q217 95 217 109V144Q217 158 231 158H270M164 267H203Q217 267 217 253V217Q217 202 231 202H270M378 180H458M495 180H700"/>
+<g fill="#2448ed">
+<rect x="80" y="56" width="88" height="88" rx="15"/>
+<rect x="80" y="228" width="88" height="88" rx="15"/>
+<path d="M263 123H325A65 65 0 0 1 325 253H263Z"/>
+<circle cx="481" cy="189" r="35"/>
+</g>
+<g fill="#fafbff">
+<rect x="80" y="50" width="88" height="88" rx="15"/>
+<rect x="80" y="222" width="88" height="88" rx="15"/>
+<path d="M263 115H325A65 65 0 0 1 325 245H263Z"/>
+<circle cx="481" cy="181" r="35"/>
+</g>
+<circle cx="481" cy="181" r="18" fill="#2448ed"/>
+<g fill="#2448ed" stroke="none" text-anchor="middle" font-family="M" font-size="41">
+<text x="124" y="109">1</text>
+<text x="124" y="281">0</text>
+<text x="318" y="196" font-size="52">&amp;</text>
+</g>
+</g>
+</svg>
+<span>Free preview</span>
+</button>
+<div class="label">Windows &nbsp; / &nbsp; Logic simulation</div>
+<h3>
+<a href="/circuit-studio/">Circuit Studio</a>
+</h3>
+<p>Trace a signal through a circuit, find the gate that failed and test your repair.</p>
+<div class="links">
+<button class="more" data-open="circuit">Try the demo →</button>
+<a href="/circuit-studio/#install">Windows download</a>
+</div>
+</article>
+<article>
+<button class="art" data-open="rook" aria-label="Try Rook Arena">
+<svg viewBox="0 0 600 360" aria-hidden="true">
+<rect width="600" height="360" fill="#0f2226"/>
+<defs>
+<pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse">
+<path d="M0 30V0H30" stroke="#284346" stroke-width="1.6" fill="none"/>
+</pattern>
+</defs>
+<path d="M0 0H600V360H0Z" fill="url(#g)"/>
+<g fill="none" stroke="#74e4cc">
+<circle cx="300" cy="180" r="156" opacity=".42"/>
+<circle cx="300" cy="180" r="111" stroke-dasharray="2 6" stroke-width="2"/>
+<circle cx="300" cy="180" r="207" opacity=".25"/>
+<path d="M300 0V360M0 180H600" stroke-dasharray="5 7" opacity=".55"/>
+<path d="M0 290Q152 295 192 210T319 166T475 122T620 84" stroke-width="2" stroke-dasharray="6 6"/>
+<g stroke-width="4">
+<path d="M210 117V90H237M363 90H390V117M210 243V270H237M363 270H390V243"/>
+</g>
+</g>
+<g transform="rotate(9 300 180)">
+<rect x="239" y="119" width="122" height="122" fill="#eafff5"/>
+<rect x="247" y="127" width="106" height="106" fill="#0d2529"/>
+<rect x="264" y="144" width="18" height="18" fill="#eafff5"/>
+<rect x="282" y="144" width="18" height="18" fill="#eafff5"/>
+<rect x="282" y="162" width="18" height="18" fill="#eafff5"/>
+<rect x="264" y="180" width="18" height="18" fill="#eafff5"/>
+<rect x="282" y="180" width="18" height="18" fill="#eafff5"/>
+<rect x="300" y="180" width="18" height="18" fill="#eafff5"/>
+<rect x="318" y="180" width="18" height="18" fill="#eafff5"/>
+<rect x="300" y="198" width="18" height="18" fill="#eafff5"/>
+</g>
+<g fill="#72f9d0">
+<circle cx="192" cy="210" r="5"/>
+<circle cx="475" cy="122" r="5"/>
+<text x="436" y="316" font-family="M" font-size="16">T + 150 ms</text>
+</g>
+</svg>
+<span>$39 USD</span>
+</button>
+<div class="label">Browser &nbsp; / &nbsp; Computer vision</div>
+<h3>
+<a href="/rook-arena/">Rook Arena</a>
+</h3>
+<p>Teach a 45-minute tracking lab with 336 recorded test cases, a worksheet and an instructor guide.</p>
+<div class="links">
+<button class="more" data-open="rook">Preview the kit →</button>
+<a href="/rook-arena/">Kit details</a>
+</div>
+</article>
+<article>
+<button class="art" data-open="quest" aria-label="Watch Nthplace XR">
+<img src="/studio/headset.jpg" alt="Spatial panels in the Nthplace Quest application">
+<span>Open source</span>
+</button>
+<div class="label">Windows + Quest 3 &nbsp; / &nbsp; XR</div>
+<h3>
+<a href="/xr/">Nthplace XR</a>
+</h3>
+<p>Keep AI coding agents in view and respond to requests with a pinch in your headset.</p>
+<div class="links">
+<button class="more" data-open="quest">Watch the demo →</button>
+<a href="/xr/">Project details</a>
+</div>
+</article>
+</div>
+<div class="utility">
+<strong>AI Slop Detector</strong>
+<span>Check JavaScript for maintenance issues, free in your browser.</span>
+<a href="/ai-slop-detector/" target="_blank" rel="noopener" class="textlink">Check code ↗</a>
+</div>
+</section>
+<section class="wrap section" id="development">
+<div class="service">
+<div>
+<div class="eyebrow">Contract development</div>
+<h2>What do you need<br>to see in action?</h2>
+<p>Bring a process diagram, a recorded run or a product idea. We’ll scope a working prototype around the decision your team needs to make.</p>
+<button class="btn" data-open="project">Start a project <span class="arr">↗</span>
+</button>
+</div>
+<figure>
+<video controls muted playsinline preload="none" poster="/studio/twin.jpg" src="/studio/twin.mp4">
+</video>
+<figcaption>Rook Twin &nbsp; / &nbsp; Camera input and simulated motion</figcaption>
+</figure>
+</div>
+<div class="services">
+<article class="offer">
+<h3>Systems visualization</h3>
+<p>Follow one event through your software in a custom Delta Flow walkthrough.</p>
+<button data-open="project">Discuss a map ↗</button>
+</article>
+<article class="offer">
+<h3>Simulation &amp; replay</h3>
+<p>Compare two runs side by side and inspect the first moment their results diverge.</p>
+<button data-open="project">Discuss a simulation ↗</button>
+</article>
+<article class="offer">
+<h3>XR prototyping</h3>
+<p>Test a hand interaction or spatial interface on Quest 3 before committing to a full build.</p>
+<button data-open="project">Discuss XR ↗</button>
+</article>
+</div>
+</section>
+<section class="wrap section notes" id="notes">
+<div class="sectionhead">
+<h2>Field notes</h2>
+</div>
+<a href="/review-test/">Are you faster at reviewing code or circuits? Take the test<span>↗</span></a>
+<a href="/notes/one-wrong-gate/" target="_blank" rel="noopener">Why did the waiting light turn on?<span>↗</span>
+</a>
+<a href="/notes/code-vs-wiring/" target="_blank" rel="noopener">Can a wiring diagram reduce AI rework?<span>↗</span>
+</a>
+<a href="/notes/two-copies/" target="_blank" rel="noopener">Keep a working circuit beside your experiment<span>↗</span>
+</a>
+<a href="/notes/perfect-score/">Can code score 100 and still fail?<span>↗</span>
+</a>
+<a href="/notes/review-ai-javascript/">How do I review AI-generated JavaScript?<span>↗</span>
+</a>
+</section>
+<section class="end">
+<div class="wrap">
+<h2>Work with Nthplace.</h2>
+<button data-open="project" class="btn black">Tell us about your project ↗</button>
+</div>
+</section>
+</main>
+<section id="analytics-choice" aria-labelledby="analytics-title" hidden>
+<div>
+<h2 id="analytics-title">Allow optional analytics?</h2>
 <p>Help us measure visits, code checks, review trials, clicks and completed transfers. With permission, we send event types and a broad referral category to our counting service on OpenAI Sites and Cloudflare. Your code and exact score stay local. All features work either way.</p>
-<p><label><input id="analytics-review" type="checkbox" autocomplete="off"> Also share my detector score range and issue categories for research. Optional, for future checks only.</label></p>
-<p><span id="analytics-info"></span> This browser remembers your choice for up to 180 days. <a href="/privacy/#counts">Learn more</a></p></div>
-<div class="answers"><button type="button" id="analytics-decline">Decline</button><button type="button" id="analytics-allow">Accept</button></div></section><div id="analytics-live" role="status"></div><main><div class="free"><b>Free AI Slop Detector</b><span>JavaScript maintainability checks only. Cannot detect AI authorship.</span><a href="/ai-slop-detector/">Check my code</a></div><section class="hero"><div><div class="tag">Circuit Studio &nbsp; / &nbsp; Windows preview</div><h1>Follow the wire.<br>Find the bug.</h1><p class="intro">Build a small circuit, break a gate and see what changed. Fix it yourself or watch Claude propose a repair that has to pass the tests.</p>
-<a class="cta" href="/download/Nthplace-Circuit-Studio-0.1.0-x64.exe" download>Download for Windows <span aria-hidden="true">↓</span></a>
-<small>Free preview · x64 · 31.0 MB · <a href="#install">Unsigned installer</a> · <a href="/license/">License</a></small></div><div class="demo" id="demo"><div class="bar">Try a circuit <b id="flag">1 wrong output</b></div>
-<svg viewBox="0 0 500 222" role="img" aria-label="PC open is off and timer expired is on. The Wait gate combines those signals.">
-<path class="wire" d="M144 48H184V96H217"/><path class="wire on" d="M144 174H184V126H217"/><path id="out" class="wire on" d="M327 111H378"/>
-<g transform="translate(4 12)"><rect width="140" height="72" rx="12"/><text x="15" y="30">PC open</text><text class="sub" x="15" y="54">0 · OFF</text></g>
-<g class="active" transform="translate(4 138)"><rect width="140" height="72" rx="12"/><text x="15" y="30">Expired</text><text class="sub" x="15" y="54">1 · ON</text></g>
-<g id="gate" class="error" transform="translate(217 75)"><rect width="110" height="72" rx="12"/><text x="14" y="30">Wait</text><text id="op" x="14" y="54" class="sub">OR</text></g>
-<g id="lamp" class="error" transform="translate(378 75)"><rect width="118" height="72" rx="12"/><text x="14" y="30">Message</text><text class="sub" id="lit" x="14" y="54">1 · ON</text></g>
-</svg><div class="tools"><p id="answer" aria-live="polite">Pairing is closed, but the waiting message is still on. What if both signals had to be on?</p><button type="button" id="swap">Try AND</button></div></div>
-<script>
-const by=id=>document.getElementById(id);let fixed=false;
-by('swap').onclick=()=>{fixed=!fixed;
-by('flag').textContent=fixed?'Output correct':'1 wrong output';
-by('flag').className=fixed?'ok':'';
-by('op').textContent=fixed?'AND':'OR';
-by('lit').textContent=fixed?'0 · OFF':'1 · ON';
-by('gate').setAttribute('class',fixed?'active':'error');
-by('lamp').setAttribute('class',fixed?'':'error');
-by('out').setAttribute('class',fixed?'wire':'wire on');
-by('answer').textContent=fixed?'The message is off. AND requires an open PC and an expired timer. Only one input is on.':'Pairing is closed, but the waiting message is still on. What if both signals had to be on?';
-by('swap').textContent=fixed?'Reset to OR':'Try AND'};
-</script></section>
-<section class="section" id="notes"><div class="tag">Field notes</div><h2>Inside the experiment</h2><p style="margin-top:18px"><a href="/review-test/">Can you review an AI change faster as a circuit? Take the eight-round test →</a></p><div class="cards"><a href="/notes/one-wrong-gate/"><span class="number">01 / Walkthrough ↗</span><h3>Why did the waiting light turn on?</h3><p>A pairing panel says “Wait” even when the PC is closed. You can find the bug with two switches and a single test.</p></a><a href="/notes/code-vs-wiring/"><span class="number">02 / Experiment ↗</span><h3>Can a wiring diagram reduce AI rework?</h3><p>We gave Claude three bugs twice. JavaScript and a text wiring diagram tied on every repair.</p></a><a href="/notes/two-copies/"><span class="number">03 / Workshop ↗</span><h3>Keep a working circuit beside your experiment</h3><p>Use two independent copies to see how a tiny logic change alters the outcome.</p></a><a href="/notes/perfect-score/"><span class="number">04 / Benchmark ↗</span><h3>Can code score 100 and still fail?</h3><p>Yes. Two JavaScript versions scored 100 in the Nthplace AI Slop Detector. One passed all 48 checks. The other accepted orders with zero stock.</p></a><a href="/notes/review-ai-javascript/"><span class="number">05 / Checklist ↗</span><h3>How do I review AI-generated JavaScript?</h3><p>Write down one behavior that must stay the same, test the boundary where the answer changes, then inspect the diff for unrelated edits.</p></a></div></section>
-<section class="section install" id="install"><div><div class="tag">Circuit Studio 0.1.0</div><h2>Try it on your PC</h2><a class="cta" href="/download/Nthplace-Circuit-Studio-0.1.0-x64.exe" download>Download installer ↓</a><small><a href="/download/sha256.txt">SHA-256 checksum</a> · Windows x64 · <a href="/terms/">Terms</a></small></div>
-<div class="copy"><p><strong>Start offline.</strong> Use Windows 10 or 11 with <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/">Microsoft Edge WebView2 Runtime</a>. Open Circuit Studio from Start. You can edit four gates, compare two simulated headsets and save three circuits. No headset or AI account is needed for those steps.</p>
-<p><strong>Optional live repair.</strong> Install and sign in to <a href="https://code.claude.com/docs/en/setup">Claude Code for Windows</a> in its default location. Repair requests send circuit wiring and signals, or a failed source calculation and test examples, to Claude. Your account’s usage limits and charges apply. Keep secrets and private code out of repair requests. <a href="/privacy/#desktop">Desktop privacy</a>.</p>
-<p><strong>Installation.</strong> This preview is unsigned. Windows may show an unknown publisher warning. The installer includes Node.js and installs for your user. You can remove it from Installed apps.</p>
-<p><strong>Local data.</strong> Circuit copies, generated code and repair logs remain under <code>%LOCALAPPDATA%\NthplaceCircuitPreview</code> after uninstall. Delete that folder if you want to remove them.</p></div></section></main><footer><b>Nthplace · Circuit Studio</b><div class="site-links"><a href="/privacy/">Privacy Policy</a><button type="button" data-privacy hidden>Privacy settings</button><a href="/terms/">Terms of Use</a><a href="/license/">License</a><a href="/privacy/#contact">Contact</a></div></footer></body></html>
+<p>
+<label>
+<input id="analytics-review" type="checkbox" autocomplete="off"> Also share my detector score range and issue categories for research. Optional, for future checks only.</label>
+</p>
+<p>
+<span id="analytics-info">
+</span> This browser remembers your choice for up to 180 days. <a href="/privacy/#counts">Learn more</a>
+</p>
+</div>
+<div class="answers">
+<button type="button" id="analytics-decline">Decline</button>
+<button type="button" id="analytics-allow">Accept</button>
+</div>
+</section>
+<div id="analytics-live" role="status">
+</div>
+<footer class="wrap">
+<a href="#top" class="logo">
+<svg viewBox="0 0 32 32" aria-hidden="true">
+<path d="M5 26V6L26 26V6" stroke="#2448ed" stroke-width="5" fill="none"/>
+<circle cx="26" cy="6" r="5" fill="#2448ed"/>
+<circle cx="5" cy="26" r="5" fill="#2448ed"/>
+</svg> Nthplace</a>
+<div>
+<a href="/privacy/">Privacy</a>
+<button type="button" data-privacy hidden>Privacy settings</button>
+<a href="/terms/">Terms</a>
+<a href="/license/">License</a>
+<a href="#top">Back to top ↑</a>
+</div>
+</footer>
+<dialog id="box">
+<div class="row">
+<h2 id="title">
+</h2>
+<button class="close" aria-label="Close">×</button>
+</div>
+<div class="panel">
+</div>
+</dialog>
+<template id="logic">
+<p>The timer expired while PC pairing was off. The message should stay off. Change the gate to test the fix.</p>
+<svg viewBox="0 0 500 222" aria-label="Logic circuit">
+<g stroke="#8d9aac" stroke-width="2" fill="none">
+<path d="M144 48H184V96H217M144 174H184V126H217M327 111H378"/>
+</g>
+<g font-size="17" font-family="P" fill="white" text-anchor="middle">
+<rect x="12" y="17" width="132" height="62" rx="6" fill="#304569"/>
+<text x="78" y="54">PC off</text>
+<rect x="12" y="143" width="132" height="62" rx="6" fill="#304569"/>
+<text x="78" y="180">Timer expired</text>
+<rect id="gate" x="217" y="76" width="110" height="70" rx="6" stroke="#ff9974" stroke-width="2" fill="#18253a"/>
+<text id="switch" x="272" y="117">OR</text>
+<text x="433" y="101">Message</text>
+<text x="433" y="126" id="lamp">ON</text>
+</g>
+</svg>
+<small id="status">OR accepts either input. The message is on.</small>
+<div class="actions">
+<button class="btn" id="swap">Try AND</button>
+<a class="textlink" href="/circuit-studio/#install" target="_blank" rel="noopener">Windows preview &amp; install notes ↗</a>
+</div>
+</template>
+<template id="brief">
+<p>Tell Austin what someone should be able to do with the finished prototype.</p>
+<form>
+<label>Project type<select name="type">
+<option>General inquiry</option>
+<option>Systems visualization</option>
+<option>Simulation &amp; replay</option>
+<option>XR prototyping</option>
+<option>Rook Arena instructor kit</option>
+</select>
+</label>
+<label>What are you working on?<textarea required name="idea" placeholder="We need to show operators where a production line stalls…">
+</textarea>
+</label>
+<label>Budget and timeline (optional)<input name="timing" placeholder="For example, $2,000 by March">
+</label>
+<div class="actions">
+<button class="btn" type="submit">Open email draft ↗</button>
+<button type="button" class="textlink" id="copy">Copy brief</button>
+</div>
+<small>Opens your email app. Nothing is sent automatically.<br>austinjalenjones@gmail.com</small>
+</form>
+</template>
+</body></html>

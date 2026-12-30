@@ -2,7 +2,7 @@
   const panel=document.getElementById('analytics-choice');
   // Fail closed on outdated pages and on non-production origins.
   if(!panel||!['https://nthplace.com','https://www.nthplace.com'].includes(location.origin))return;
-  const home=['/','/index.html'].includes(location.pathname);
+  const home=['/','/index.html','/circuit-studio/','/circuit-studio/index.html'].includes(location.pathname);
   const tool=['/ai-slop-detector/','/ai-slop-detector/index.html'].includes(location.pathname);
   const study=location.pathname==='/review-test/';
   const answer=location.pathname.startsWith('/notes/');
