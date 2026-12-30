@@ -14,7 +14,7 @@ if(k==='project'){
 panel.innerHTML=$('#brief').innerHTML;
 let form=panel.querySelector('form'),topic=form.elements.type;
 topic.selectedIndex=select;
-if(select===4){form.elements.idea.value='I’m interested in the $39 Rook Arena instructor kit. Please let me know when checkout is available.';$('#title').textContent='Instructor kit inquiry'}
+if(select===4){form.elements.idea.value='I have a question about the $39 Rook Arena instructor kit.';$('#title').textContent='Instructor kit inquiry'}
 const body=()=>form.elements.idea.value+(form.elements.timing.value?'\n\nBudget and timeline: '+form.elements.timing.value:'');
 form.onsubmit=e=>{e.preventDefault();location.href='mailto:austinjalenjones@gmail.com?subject='+encodeURIComponent('Nthplace — '+topic.value)+'&body='+encodeURIComponent(body())};
 $('#copy').onclick=async e=>{if(!form.reportValidity())return;let btn=e.target;try{await navigator.clipboard.writeText(topic.value+'\n\n'+body());btn.textContent='Copied'}catch{form.elements.idea.select();btn.textContent='Select and copy text'}};
@@ -24,7 +24,7 @@ if(k==='circuit'){
 panel.innerHTML=$('#logic').innerHTML;let fixed=false;
 $('#swap').onclick=()=>{fixed=!fixed;$('#switch').textContent=fixed?'AND':'OR';$('#lamp').textContent=fixed?'OFF':'ON';$('#gate').setAttribute('stroke',fixed?'#88ecd0':'#ff9974');$('#swap').textContent=fixed?'Reset to OR':'Try AND';$('#status').textContent=fixed?'Correct. AND requires both inputs, so the message stays off.':'OR accepts either input. The message is on.'};
 }
-if(k==='rook'){panel.innerHTML='<iframe title="Interactive tracking demonstration" sandbox="allow-scripts"></iframe><div class="actions"><button id="ask" class="btn">Ask about the kit ↗</button><small>Email inquiry only</small></div>';panel.querySelector('iframe').src='/rook-arena/sample.html';$('#ask').onclick=()=>openPanel('project',4)}
+if(k==='rook'){panel.innerHTML='<iframe title="Interactive tracking demonstration" sandbox="allow-scripts"></iframe><div class="actions"><a id="buy-rook" class="btn" href="https://buy.stripe.com/28EaEZ3wnaY7afA0Lk6g800">Buy on Stripe · $39 ↗</a><small>One payment · ZIP emailed within two business days</small></div>';panel.querySelector('iframe').src='/rook-arena/sample.html'}
 if(!box.open)box.showModal();box.scrollTop=0;
 }
 document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>openPanel(el.dataset.open,[...document.querySelectorAll('.offer button')].indexOf(el)+1));
