@@ -53,5 +53,6 @@ $('strength').oninput=()=>reset(running)
 const variant=crypto.getRandomValues(new Uint8Array(1))[0]%2
 $('offer').textContent=variant?'Make your system visible':'Commission a custom simulation'
 $('pitch').textContent=variant?'Give your team a live model of a process, bottleneck or decision. Tell us what should change on screen.':'Need a simulation for a launch, lesson or exhibit? Tell the studio what you want people to explore.'
+$('email').dataset.variant=variant?'b':'a'
 $('email').href='mailto:austinjalenjones@gmail.com?subject='+encodeURIComponent('Night Shift '+(variant?'B — Process model':'A — Custom simulation'))+'&body='+encodeURIComponent('What I want to simulate:\n\nAudience:\n\nTimeline:\n')
 reset(running);requestAnimationFrame(loop)
