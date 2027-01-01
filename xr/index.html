@@ -1,21 +1,57 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nthplace XR — Coding agents on Quest 3</title>
-<meta name="description" content="Explore a hand-tracked workspace for coding agents running on your Windows PC. Watch the Quest 3 recording and explore the open-source project.">
+<meta name="description" content="Watch a Quest 3 demo, build your own coding HUD for free, or join the waitlist for managed hosting from $15 a month.">
 <link rel="canonical" href="https://nthplace.com/xr/">
-<meta property="og:title" content="Nthplace XR — Coding agents on Quest 3"><meta property="og:type" content="website">
-<meta property="og:url" content="https://nthplace.com/xr/"><meta property="og:description" content="Explore a hand-tracked workspace for coding agents running on your Windows PC. Watch the Quest 3 recording and explore the open-source project.">
-<meta property="og:image" content="https://nthplace.com/studio/headset.jpg">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="stylesheet" href="/studio/site.css"></head><body>
-<header class="wrap"><div class="row"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V6L26 26V6" stroke="#2448ed" stroke-width="5" fill="none"/><circle cx="26" cy="6" r="5" fill="#2448ed"/><circle cx="5" cy="26" r="5" fill="#2448ed"/></svg> Nthplace</a><a class="btn black" href="/#project">Start a project ↗</a></div></header>
-<main class="wrap xr"><div class="eyebrow">Open source · Windows + Quest 3</div>
-<h1>Nthplace XR</h1><p>See which coding agents need you. Inspect their work and respond to a request with a pinch, while the agents run on your PC.</p>
-<div class="actions"><a class="btn" href="https://github.com/Nthplaceforever/nthplace">Source and setup ↗</a><a class="btn out" href="/#development">Commission a prototype →</a></div>
-<video controls playsinline muted loop preload="metadata" poster="/studio/headset.jpg" src="/studio/agents.mp4"></video>
-<small>Quest 3 capture · scripted example agents</small></main>
-<section class="wrap section xr"><h2>Before you start</h2><p>The Windows companion connects the headset to local coding tools. Bring your own supported coding agent account. A headset is optional for the desktop dashboard.</p>
-<p>Review the project's security notes before granting a coding agent access. Use a disposable test project on a trusted network. Separate working folders do not isolate programs from your computer.</p>
-<a href="/#software" class="textlink">← All software</a></section></body></html>
+<meta property="og:title" content="Nthplace XR — Your coding agents in Quest 3">
+<meta property="og:description" content="Watch the 22-second demo. Self-host today or help choose a hosted plan.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nthplace.com/xr/">
+<meta property="og:image" content="https://nthplace.com/xr/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="xr.css"><script defer src="join.js"></script>
+</head>
+<body>
+<header><a class="logo" href="/"><svg viewBox="0 0 32 32" width="30" aria-hidden="true"><path d="M5 26V6L26 26V6" stroke="#2448ed" stroke-width="5" fill="none"/><circle cx="26" cy="6" r="5" fill="#2448ed"/><circle cx="5" cy="26" r="5" fill="#2448ed"/></svg>Nthplace <span>XR</span></a><a class="jump" href="#waitlist">Plans &amp; waitlist ↓</a></header>
+<main>
+<section class="hero">
+<div><div class="tag">QUEST 3 &nbsp; / &nbsp; WINDOWS</div>
+<h1>Your agents,<br>in view.</h1>
+<p>Give each coding agent a place in your headset. Glance between tasks, read an update and respond with a pinch.</p>
+<a class="action" href="#waitlist">Join the hosting waitlist ↓</a>
+<a class="repo" href="https://github.com/Nthplaceforever/nthplace">Build your own HUD for free ↗</a></div>
+<figure><video controls playsinline muted preload="metadata" poster="cover.jpg" src="tour.mp4" aria-label="Silent Quest demo with captions" aria-describedby="description"></video>
+<figcaption><span>QUEST CAPTURE &nbsp; / &nbsp; 00:22</span><a href="tour.mp4">Open video ↗</a></figcaption>
+<details><summary>What’s in the demo?</summary><p id="description">Two recordings from the local Quest app. An agent describes a room it built. In a separate scripted example, the web agent reports a change beside other work panels. Back in the sandbox, floating shapes mark the agent’s questions. The video is silent. Hosting is a proposal.</p></details></figure>
+</section>
+<section id="waitlist">
+<div class="tag">HOSTING RESEARCH &nbsp; / &nbsp; USD</div>
+<h2>Where would you run it?</h2>
+<p>Today you can run Nthplace on your own Windows PC. We’re testing interest in hosting the companion for you. You’d still bring your own supported AI account and pay any model fees separately.</p>
+<form id="signup" method="post" hidden>
+<fieldset><legend>Choose one option</legend>
+<div class="plans">
+<label><input type="radio" name="plan" value="free" required><span>Self-hosted</span><b>Free</b>Run it yourself and customize the open-source HUD.<small>Available now</small></label>
+<label><input type="radio" name="plan" value="hosted"><span>Hosted</span><b>$15 <em>/ month</em></b>We’d set up, host and update your companion.<small>Proposed</small></label>
+<label><input type="radio" name="plan" value="pro"><span>Pro</span><b>$29 <em>/ month</em></b>Hosted setup with more memory and compute for parallel tasks.<small>Proposed</small></label>
+</div></fieldset>
+<div id="free" hidden>Get started without signing up. <a href="https://github.com/Nthplaceforever/nthplace">Open setup guide ↗</a></div>
+<fieldset id="intent" hidden><legend id="question">Would you pay?</legend>
+<label class="line"><input type="radio" name="intent" value="yes"><span id="yes"></span></label>
+<label class="line"><input type="radio" name="intent" value="maybe">I’m interested but undecided.</label>
+</fieldset>
+<div class="fields">
+<label for="email">Email address</label><input type="email" id="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@example.com">
+<div hidden><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div>
+<label class="line"><input required type="checkbox" name="contact">I agree to Nthplace saving my choices and emailing me about the XR pilot. I can withdraw at any time.</label>
+<button class="action" type="submit">Join the waitlist →</button>
+<p class="fine">No charge or obligation. Your first response counts. <a href="/privacy/#xr">Privacy &amp; removal</a></p>
+</div>
+</form>
+<p id="result" role="status" tabindex="-1"></p>
+<noscript>Enable JavaScript to join the waitlist. The video and free setup guide work without it.</noscript>
+</section>
+<section class="note"><h3>Running it yourself?</h3>Use a disposable project on a trusted network. Separate working folders do not isolate programs from your PC. Review the <a href="https://github.com/Nthplaceforever/nthplace">setup and security notes</a> before granting access.</section>
+</main>
+<footer><a href="/#software">← All software</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></footer>
+</body></html>

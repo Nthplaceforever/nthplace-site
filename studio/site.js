@@ -19,7 +19,7 @@ const body=()=>form.elements.idea.value+(form.elements.timing.value?'\n\nBudget 
 form.onsubmit=e=>{e.preventDefault();location.href='mailto:austinjalenjones@gmail.com?subject='+encodeURIComponent('Nthplace — '+topic.value)+'&body='+encodeURIComponent(body())};
 $('#copy').onclick=async e=>{if(!form.reportValidity())return;let btn=e.target;try{await navigator.clipboard.writeText(topic.value+'\n\n'+body());btn.textContent='Copied'}catch{form.elements.idea.select();btn.textContent='Select and copy text'}};
 }
-if(k==='quest')panel.innerHTML='<video controls autoplay muted loop playsinline src="/studio/agents.mp4"></video><p>Recorded on Quest 3 using example agent activity. The open-source project includes a Windows companion and browser dashboard.</p><a class="textlink" href="https://github.com/Nthplaceforever/nthplace" target="_blank" rel="noopener">Explore the source ↗</a>';
+if(k==='quest')panel.innerHTML='<video controls autoplay muted loop playsinline poster="/xr/cover.jpg" src="/xr/tour.mp4"></video><p>Quest 3 capture with scripted agent activity. Self-host today or explore proposed hosting plans.</p><a class="textlink" href="/xr/#waitlist">See plans &amp; join the waitlist →</a>';
 if(k==='circuit'){
 panel.innerHTML=$('#logic').innerHTML;let fixed=false;
 $('#swap').onclick=()=>{fixed=!fixed;$('#switch').textContent=fixed?'AND':'OR';$('#lamp').textContent=fixed?'OFF':'ON';$('#gate').setAttribute('stroke',fixed?'#88ecd0':'#ff9974');$('#swap').textContent=fixed?'Reset to OR':'Try AND';$('#status').textContent=fixed?'Correct. AND requires both inputs, so the message stays off.':'OR accepts either input. The message is on.'};
