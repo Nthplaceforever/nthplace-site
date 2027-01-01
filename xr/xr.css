@@ -47,3 +47,7 @@ input[type=email]{padding:15px;font:inherit;border:1px solid #858994;border-radi
 #result:not(:empty){background:#e9edff;padding:20px;color:#152361}
 :focus-visible{outline:3px solid #dc6400;outline-offset:4px}
 @media(max-width:800px){.hero,.plans{grid-template-columns:1fr;gap:16px}.hero{gap:32px}.plans label{padding:17px}b{font-size:27px;margin:3px 0}small{margin-top:5px}.logo{font-size:20px}.jump,figcaption{font-size:12px}.logo svg{width:23px}}
+#measure:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid #cccfd6}
+#measure p{margin:0;font-size:15px}
+#measure button,#change{font:15px P,Arial;color:#203fc7;border:1px solid #9ea8d9;border-radius:6px;padding:10px 15px;cursor:pointer;background:transparent}
+#change{margin-top:12px;font-size:13px}
